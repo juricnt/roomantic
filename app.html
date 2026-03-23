@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Roomantic - Serate Indimenticabili</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #8B2942;
+            --primary-dark: #6B1D32;
+            --secondary: #D4A574;
+            --accent: #C9A86C;
+            --dark: #1A1A1A;
+            --light: #FAF7F5;
+            --white: #FFFFFF;
+            --gray: #E8E4E1;
+            --text-light: #888;
+            --rose: #E8B4B8;
+            --gold: #D4AF37;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: var(--light);
+            border-radius: 50px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.4);
+        }
+
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background: #000;
+            border-radius: 0 0 20px 20px;
+            z-index: 100;
+        }
+
+        .status-bar {
+            height: 50px;
+            background: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 30px 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .app-content {
+            height: calc(100% - 130px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+
+        .app-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Home Tab */
+        .home-header {
+            background: linear-gradient(135deg, var(--dark) 0%, #2D1F2D 100%);
+            padding: 20px;
+            padding-top: 60px;
+            color: var(--white);
+            min-height: 280px;
+        }
+
+        .home-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .tagline {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .cart-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .hero-text {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        /* Category Pills */
+        .category-scroll {
+            display: flex;
+            gap: 10px;
+            padding: 0 20px;
+            overflow-x: auto;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .category-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-pill {
+            min-width: max-content;
+            background: var(--white);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            white-space: nowrap;
+        }
+
+        .category-pill.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .category-pill:active {
+            transform: scale(0.95);
+        }
+
+        /* Sections */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 20px 15px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--dark);
+        }
+
+        .section-header a {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        /* Package Cards */
+        .package-scroll {
+            display: flex;
+            gap: 15px;
+            padding: 0 20px 20px;
+            overflow-x: auto;
+        }
+
+        .package-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .package-card {
+            min-width: 200px;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .package-card:active {
+            transform: scale(0.98);
+        }
+
+        .package-img {
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .package-img.maid {
+            background: linear-gradient(135deg, #2D2D2D 0%, #1A1A1A 100%);
+        }
+
+        .package-img.nurse {
+            background: linear-gradient(135deg, #E8F4F8 0%, #B8D4E3 100%);
+        }
+
+        .package-img.romantic {
+            background: linear-gradient(135deg, var(--rose) 0%, #D4A574 100%);
+        }
+
+        .package-img.ninja {
+            background: linear-gradient(135deg, #1A1A1A 0%, #4A4A4A 100%);
+        }
+
+        .package-card-body {
+            padding: 15px;
+        }
+
+        .package-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .package-card p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .package-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price span {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .add-btn {
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 0 20px 20px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .product-card:active {
+            transform: scale(0.98);
+        }
+
+        .product-img {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            background: linear-gradient(135deg, var(--light) 0%, var(--gray) 100%);
+        }
+
+        .product-body {
+            padding: 12px;
+        }
+
+        .product-body h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .product-body .price {
+            font-size: 15px;
+        }
+
+        /* Featured Banner */
+        .featured-banner {
+            margin: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, #6B1D32 100%);
+            border-radius: 20px;
+            padding: 25px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-banner::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 40px;
+            opacity: 0.3;
+        }
+
+        .featured-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .featured-banner p {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .featured-banner button {
+            background: var(--white);
+            color: var(--primary);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--gray);
+            padding-bottom: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-light);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 5px 15px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-item .icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item.center-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            margin-top: -30px;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(139, 41, 66, 0.4);
+        }
+
+        .nav-item.center-btn .icon {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Explore Tab */
+        .explore-header {
+            background: var(--white);
+            padding: 20px;
+            padding-top: 60px;
+        }
+
+        .search-bar {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-light);
+        }
+
+        /* Cart Tab */
+        .cart-header {
+            background: var(--white);
+            padding: 20px;
+            padding-top: 60px;
+            text-align: center;
+        }
+
+        .cart-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--dark);
+        }
+
+        .cart-items {
+            padding: 20px;
+        }
+
+        .cart-item {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            background: var(--light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 15px;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .cart-item-info p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .cart-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .qty-btn {
+            width: 25px;
+            height: 25px;
+            background: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty {
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .item-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cart-summary {
+            background: var(--white);
+            margin: 0 20px 20px;
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .summary-row.total {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            padding-top: 12px;
+            border-top: 1px solid var(--gray);
+            margin-top: 12px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Profile Tab */
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #6B1D32 100%);
+            padding: 60px 20px 40px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--white);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+        }
+
+        .profile-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .profile-menu {
+            background: var(--white);
+            margin: -20px 20px 20px;
+            border-radius: 20px;
+            padding: 10px;
+        }
+
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .profile-menu-item:active {
+            background: var(--light);
+        }
+
+        .profile-menu-item .icon {
+            font-size: 22px;
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-menu-item span {
+            flex: 1;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .profile-menu-item .arrow {
+            color: var(--text-light);
+        }
+
+        /* Wishlist Tab */
+        .wishlist-header {
+            background: var(--white);
+            padding: 20px;
+            padding-top: 60px;
+        }
+
+        .wishlist-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--dark);
+        }
+
+        .wishlist-header p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        /* Category Detail */
+        .category-detail-header {
+            background: var(--white);
+            padding: 20px;
+            padding-top: 60px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .category-detail-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        .home-indicator {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 134px;
+            height: 5px;
+            background: #000;
+            border-radius: 3px;
+            z-index: 200;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="notch"></div>
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 📡 🔋</span>
+        </div>
+
+        <div class="app-content">
+            <!-- Home Tab -->
+            <div class="tab-content active" id="home-tab">
+                <div class="home-header">
+                    <div class="home-header-top">
+                        <div>
+                            <div class="logo">
+                                <svg viewBox="0 0 50 50" width="35" height="35">
+                                    <circle cx="25" cy="25" r="23" fill="#8B2942"/>
+                                    <path d="M25 10 C15 10, 10 18, 10 25 C10 35, 18 40, 25 40 C32 40, 40 35, 40 25 C40 18, 35 10, 25 10" fill="#D4A574"/>
+                                    <circle cx="20" cy="22" r="3" fill="#1A1A1A"/>
+                                    <circle cx="30" cy="22" r="3" fill="#1A1A1A"/>
+                                    <path d="M20 30 Q25 35, 30 30" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </svg>
+                                <span class="logo-text">Roomantic</span>
+                            </div>
+                            <p class="tagline">Serate indimenticabili</p>
+                        </div>
+                        <div class="cart-icon" onclick="switchTab('cart')">
+                            🛒
+                            <span class="cart-badge">3</span>
+                        </div>
+                    </div>
+                    <div class="hero-text">
+                        <h1>Trasforma la tua serata</h1>
+                        <p>Allestimenti romantici, costumi e accessori per coppie che vogliono vivere momenti speciali insieme.</p>
+                    </div>
+                </div>
+
+                <div class="category-scroll">
+                    <div class="category-pill active" onclick="filterCategory('all')">✨ Tutto</div>
+                    <div class="category-pill" onclick="filterCategory('maid')">👩‍🍳 Cameriera</div>
+                    <div class="category-pill" onclick="filterCategory('nurse')">👩‍⚕️ Infermiera</div>
+                    <div class="category-pill" onclick="filterCategory('romantic')">💕 Romantico</div>
+                    <div class="category-pill" onclick="filterCategory('costume')">🎭 Costumi</div>
+                    <div class="category-pill" onclick="filterCategory('food')">🍷 Food & Wine</div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Pacchetti Completi</h2>
+                    <a href="#">Vedi tutto</a>
+                </div>
+                <div class="package-scroll">
+                    <div class="package-card">
+                        <div class="package-img maid">👩‍🍳</div>
+                        <div class="package-card-body">
+                            <h3>Cena con Cameriera</h3>
+                            <p>Arredo + costume + menu</p>
+                            <div class="package-price">
+                                <span class="price">€89 <span>/notte</span></span>
+                                <button class="add-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-img nurse">👩‍⚕️</div>
+                        <div class="package-card-body">
+                            <h3>Serata Infermiera</h3>
+                            <p>Kit completo + accessori</p>
+                            <div class="package-price">
+                                <span class="price">€79 <span>/notte</span></span>
+                                <button class="add-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-img ninja">🥷</div>
+                        <div class="package-card-body">
+                            <h3>Notte Ninjutsu</h3>
+                            <p>Costume + accessori ninja</p>
+                            <div class="package-price">
+                                <span class="price">€69 <span>/notte</span></span>
+                                <button class="add-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-img romantic">💋</div>
+                        <div class="package-card-body">
+                            <h3>Serata Romantica</h3>
+                            <p>Petali + luci + champagne</p>
+                            <div class="package-price">
+                                <span class="price">€59 <span>/notte</span></span>
+                                <button class="add-btn">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-banner">
+                    <h3>✨ Pacchetto Premium</h3>
+                    <p>Festa di addio al nubilato/celibato con tutto incluso!</p>
+                    <button>Scopri di più</button>
+                </div>
+
+                <div class="section-header">
+                    <h2>Accessori & Gadget</h2>
+                    <a href="#">Vedi tutto</a>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img">🕯️</div>
+                        <div class="product-body">
+                            <h4>Luci LED Romantic</h4>
+                            <span class="price">€24</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">🍷</div>
+                        <div class="product-body">
+                            <h4>Set Bicchieri Coppia</h4>
+                            <span class="price">€19</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">🌹</div>
+                        <div class="product-body">
+                            <h4>Petali Rosa (500g)</h4>
+                            <span class="price">€15</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">🎵</div>
+                        <div class="product-body">
+                            <h4>Speaker Bluetooth</h4>
+                            <span class="price">€29</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Food & Beverage</h2>
+                    <a href="#">Vedi tutto</a>
+                </div>
+                <div class="product-grid" style="padding-bottom: 30px;">
+                    <div class="product-card">
+                        <div class="product-img">🥂</div>
+                        <div class="product-body">
+                            <h4>Champagne Premium</h4>
+                            <span class="price">€35</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">🍫</div>
+                        <div class="product-body">
+                            <h4>Truffles Cioccolato</h4>
+                            <span class="price">€22</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explore Tab -->
+            <div class="tab-content" id="explore-tab">
+                <div class="explore-header">
+                    <div class="logo">
+                        <svg viewBox="0 0 50 50" width="35" height="35">
+                            <circle cx="25" cy="25" r="23" fill="#8B2942"/>
+                            <path d="M25 10 C15 10, 10 18, 10 25 C10 35, 18 40, 25 40 C32 40, 40 35, 40 25 C40 18, 35 10, 25 10" fill="#D4A574"/>
+                            <circle cx="20" cy="22" r="3" fill="#1A1A1A"/>
+                            <circle cx="30" cy="22" r="3" fill="#1A1A1A"/>
+                        </svg>
+                        <span class="logo-text">Roomantic</span>
+                    </div>
+                    <div class="search-bar">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Cerca costumi, accessori, pacchetti...">
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>Categorie</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img" style="background: linear-gradient(135deg, #2D2D2D, #1A1A1A);">👩‍🍳</div>
+                        <div class="product-body">
+                            <h4>Cameriera</h4>
+                            <span class="price">Da €29</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img" style="background: linear-gradient(135deg, #E8F4F8, #B8D4E3);">👩‍⚕️</div>
+                        <div class="product-body">
+                            <h4>Infermiera</h4>
+                            <span class="price">Da €25</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img" style="background: linear-gradient(135deg, #FFB6C1, #DDA0DD);">👸</div>
+                        <div class="product-body">
+                            <h4>Principessa</h4>
+                            <span class="price">Da €35</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img" style="background: linear-gradient(135deg, #FFD700, #FFA500);">🥷</div>
+                        <div class="product-body">
+                            <h4>Ninja</h4>
+                            <span class="price">Da €39</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img" style="background: linear-gradient(135deg, #FF6B6B, #C44569);">💋</div>
+                        <div class="product-body">
+                            <h4>Zorro</h4>
+                            <span class="price">Da €45</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img" style="background: linear-gradient(135deg, #667EEA, #764BA2);">🦸</div>
+                        <div class="product-body">
+                            <h4>Supereroe</h4>
+                            <span class="price">Da €49</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-banner" style="margin-bottom: 30px;">
+                    <h3>🎉 Novità: Noleggio Costumi</h3>
+                    <p>Cambia look ogni settimana con i nostri abbonamenti!</p>
+                    <button>Scopri</button>
+                </div>
+            </div>
+
+            <!-- Wishlist Tab -->
+            <div class="tab-content" id="wishlist-tab">
+                <div class="wishlist-header">
+                    <div class="logo">
+                        <svg viewBox="0 0 50 50" width="35" height="35">
+                            <circle cx="25" cy="25" r="23" fill="#8B2942"/>
+                            <path d="M25 10 C15 10, 10 18, 10 25 C10 35, 18 40, 25 40 C32 40, 40 35, 40 25 C40 18, 35 10, 25 10" fill="#D4A574"/>
+                            <circle cx="20" cy="22" r="3" fill="#1A1A1A"/>
+                            <circle cx="30" cy="22" r="3" fill="#1A1A1A"/>
+                        </svg>
+                        <span class="logo-text">Roomantic</span>
+                    </div>
+                    <h1 style="margin-top: 20px;">Preferiti</h1>
+                    <p>I tuoi articoli salvati</p>
+                </div>
+
+                <div class="product-grid" style="padding-top: 20px;">
+                    <div class="product-card">
+                        <div class="product-img">👗</div>
+                        <div class="product-body">
+                            <h4>Costume Cameriera</h4>
+                            <span class="price">€45</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">🕯️</div>
+                        <div class="product-body">
+                            <h4>Candele Profumate</h4>
+                            <span class="price">€18</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">🎭</div>
+                        <div class="product-body">
+                            <h4>Maschera Velluto</h4>
+                            <span class="price">€12</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img">🍓</div>
+                        <div class="product-body">
+                            <h4>Vassoio Fragole</h4>
+                            <span class="price">€28</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Tab -->
+            <div class="tab-content" id="cart-tab">
+                <div class="cart-header">
+                    <div class="logo">
+                        <svg viewBox="0 0 50 50" width="35" height="35">
+                            <circle cx="25" cy="25" r="23" fill="#8B2942"/>
+                            <path d="M25 10 C15 10, 10 18, 10 25 C10 35, 18 40, 25 40 C32 40, 40 35, 40 25 C40 18, 35 10, 25 10" fill="#D4A574"/>
+                        </svg>
+                        <span class="logo-text">Roomantic</span>
+                    </div>
+                    <h1 style="margin-top: 15px;">Carrello</h1>
+                </div>
+
+                <div class="cart-items">
+                    <div class="cart-item">
+                        <div class="cart-item-img">👩‍🍳</div>
+                        <div class="cart-item-info">
+                            <h4>Pacchetto Cameriera</h4>
+                            <p>Noleggio 1 notte</p>
+                            <div class="cart-item-footer">
+                                <div class="quantity-control">
+                                    <button class="qty-btn">−</button>
+                                    <span class="qty">1</span>
+                                    <button class="qty-btn">+</button>
+                                </div>
+                                <span class="item-price">€89</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-item">
+                        <div class="cart-item-img">🕯️</div>
+                        <div class="cart-item-info">
+                            <h4>Luci LED Romantic</h4>
+                            <p>Acquisto</p>
+                            <div class="cart-item-footer">
+                                <div class="quantity-control">
+                                    <button class="qty-btn">−</button>
+                                    <span class="qty">2</span>
+                                    <button class="qty-btn">+</button>
+                                </div>
+                                <span class="item-price">€48</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-item">
+                        <div class="cart-item-img">🍷</div>
+                        <div class="cart-item-info">
+                            <h4>Set Bicchieri Coppia</h4>
+                            <p>Acquisto</p>
+                            <div class="cart-item-footer">
+                                <div class="quantity-control">
+                                    <button class="qty-btn">−</button>
+                                    <span class="qty">1</span>
+                                    <button class="qty-btn">+</button>
+                                </div>
+                                <span class="item-price">€19</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotale</span>
+                        <span>€156</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Noleggio (3 giorni)</span>
+                        <span>€89</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Spedizione</span>
+                        <span style="color: #2ECC71;">Gratis</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Totale</span>
+                        <span>€156</span>
+                    </div>
+                    <button class="checkout-btn">Procedi al Pagamento</button>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-content" id="profile-tab">
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <h2>Marco & Sofia</h2>
+                    <p>Membro dal 2024</p>
+                </div>
+                <div class="profile-menu">
+                    <div class="profile-menu-item">
+                        <div class="icon">📦</div>
+                        <span>I miei ordini</span>
+                        <span class="arrow">›</span>
+                    </div>
+                    <div class="profile-menu-item">
+                        <div class="icon">💳</div>
+                        <span>Metodi di pagamento</span>
+                        <span class="arrow">›</span>
+                    </div>
+                    <div class="profile-menu-item">
+                        <div class="icon">📍</div>
+                        <span>Indirizzi</span>
+                        <span class="arrow">›</span>
+                    </div>
+                    <div class="profile-menu-item">
+                        <div class="icon">🔔</div>
+                        <span>Notifiche</span>
+                        <span class="arrow">›</span>
+                    </div>
+                    <div class="profile-menu-item">
+                        <div class="icon">❓</div>
+                        <span>Aiuto & Supporto</span>
+                        <span class="arrow">›</span>
+                    </div>
+                    <div class="profile-menu-item">
+                        <div class="icon">⚙️</div>
+                        <span>Impostazioni</span>
+                        <span class="arrow">›</span>
+                    </div>
+                    <div class="profile-menu-item">
+                        <div class="icon">🚪</div>
+                        <span style="color: var(--primary);">Esci</span>
+                        <span class="arrow">›</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('home')">
+                <span class="icon">🏠</span>
+                Home
+            </div>
+            <div class="nav-item" onclick="switchTab('explore')">
+                <span class="icon">🔍</span>
+                Esplora
+            </div>
+            <div class="nav-item center-btn" onclick="switchTab('wishlist')">
+                <span class="icon">❤️</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('cart')">
+                <span class="icon">🛒</span>
+                Carrello
+            </div>
+            <div class="nav-item" onclick="switchTab('profile')">
+                <span class="icon">👤</span>
+                Profilo
+            </div>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            
+            const tabMap = {
+                'home': 'home-tab',
+                'explore': 'explore-tab',
+                'wishlist': 'wishlist-tab',
+                'cart': 'cart-tab',
+                'profile': 'profile-tab'
+            };
+            
+            const contentId = tabMap[tab];
+            if (contentId) {
+                document.getElementById(contentId).classList.add('active');
+            }
+            
+            const navItems = document.querySelectorAll('.nav-item');
+            const tabIndex = ['home', 'explore', 'wishlist', 'cart', 'profile'].indexOf(tab);
+            if (tabIndex >= 0) {
+                navItems[tabIndex].classList.add('active');
+            }
+            
+            document.querySelector('.app-content').scrollTop = 0;
+        }
+
+        function filterCategory(category) {
+            document.querySelectorAll('.category-pill').forEach(el => el.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
